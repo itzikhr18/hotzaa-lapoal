@@ -33,6 +33,11 @@ const faqs = [
     source: 'https://www.gov.il/he/service/file_closure_request-5',
   },
   {
+    q: 'מה זה ביטול הליכים בהוצאה לפועל, ומה ההבדל מביטול הגבלות?',
+    a: 'ביטול הליכים הוא בקשה (טופס 214, קוד 62) להסיר הליך גבייה שננקט נגדכם, כמו עיקול, בהיקף שבוחרים בסעיף 4 בטופס: כל ההליכים בתיק, כל ההליכים נגד חייב מסוים, כל ההליכים מסוג מסוים (למשל עיקול מקרקעין או עיקול משכורת) או הליך בודד לפי מספרו. הגבלות, כמו הגבלת דרכון, צ\'קים או יציאה מהארץ, מבטלים במסלול נפרד, בכל תיק שבו הן קיימות.',
+    source: 'https://www.gov.il/BlobFolder/service/processes_cancellation/he/form214.pdf',
+  },
+  {
     q: 'האם צו תשלומים או תשלום חלקי מבטלים את העיקול?',
     a: 'לא אוטומטית. הרשות מציינת שתשלום חלקי אינו עוצר הליכי גבייה, ושכדי לעכב או לבטל הליכים צריך להגיש בקשה נפרדת. מי ששילם 3 תשלומים רצופים לפי צו תשלומים יכול לבקש הכרה כ"חייב משלם". אם הבקשה מתקבלת, היא מעכבת (לא מבטלת) עיקולי משכורת, עו"ש ומיטלטלין ומימוש עיקול רכב.',
     source: 'https://www.gov.il/he/service/request-change-payment-arrangement-222',
@@ -82,7 +87,7 @@ const relatedGuides = [
 
 <GuideLayout
   title="בקשה לביטול עיקול בהוצאה לפועל: טופס 214, קוד 62 ואיך מגישים"
-  description="איך מגישים בקשה לביטול עיקול בהוצאה לפועל — חשבון בנק, משכורת, רכב או דירה: טופס 214 (קוד 62 לביטול, 61 לעיכוב), הגשה חינם באזור האישי, מה מצרפים ומתי העיקול יורד לבד."
+  description="איך מגישים בקשה לביטול עיקול בהוצאה לפועל — חשבון בנק, רכב או דירה (לעיקול משכורת יש מדריך נפרד): טופס 214 (קוד 62 לביטול, 61 לעיכוב), הגשה חינם באזור האישי, מה מצרפים ומתי העיקול יורד לבד."
   breadcrumb={[{ label: 'מדריכים', href: '/guides/' }, { label: 'ביטול עיקול', href: '/guides/bitul-ikul/' }]}
   publishDate="2026-03-25"
   updateDate="2026-11-29"
@@ -100,7 +105,7 @@ const relatedGuides = [
     <p class="font-semibold mb-2">איזה עיקול יש לכם? קפיצה ישירה:</p>
     <ul class="flex flex-wrap gap-x-5 gap-y-2 text-sm">
       <li><a class="text-brand underline" href="/guides/bitul-ikul-maskoret/">עיקול משכורת — המדריך המלא לביטול</a></li>
-      <li><a class="text-brand underline" href="#documents">עיקול חשבון בנק (עו"ש)</a></li>
+      <li><a class="text-brand underline" href="#bank">ביטול עיקול חשבון בנק (עו"ש)</a></li>
       <li><a class="text-brand underline" href="#documents">עיקול רכב</a></li>
       <li><a class="text-brand underline" href="#real-estate">עיקול דירה / מקרקעין</a></li>
       <li><a class="text-brand underline" href="/guides/bitul-hagbalot/">הגבלות (דרכון, יציאה מהארץ, רישיון)</a></li>
@@ -193,6 +198,16 @@ const relatedGuides = [
     <p class="mb-0">אבל הוא בדיוק הסיבה לבקש <a href="/guides/tzav-tashlumim/">צו תשלומים</a>, <a href="/guides/ichud-tikim/">איחוד תיקים</a> או <a href="/guides/hakirat-yecholet/">חקירת יכולת</a>. במקביל אפשר להגיש בקשה לעיכוב הליכים. כל בקשה מגישים בנפרד.</p>
   </div>
 
+  <h2 id="bank" class="scroll-mt-24">ביטול עיקול חשבון בנק (עו"ש): הצעדים והמסמכים</h2>
+  <p>עיקול חשבון בנק מבטלים באותה בקשה לרשם. לפי <a href="https://www.gov.il/he/service/foreclosure_cancellation_request">דף השירות של רשות האכיפה והגבייה</a>, זה מה שצריך:</p>
+  <ul>
+    <li><strong>הבקשה:</strong> באזור האישי (בלי לצרף טופס, אבל עם נימוקים בשדה הייעודי), או <a href="https://www.gov.il/BlobFolder/service/processes_cancellation/he/form214.pdf">טופס 214</a>. בטופס יש סעיף ייעודי, "בקשה לביטול עיקול חשבון עו"ש" (קוד 988), שבו ממלאים את שם הבנק, הסניף ומספר החשבון.</li>
+    <li><strong>פירוט תנועות בחשבון העו"ש</strong> משלושת החודשים האחרונים.</li>
+    <li><strong>פרטי החשבון:</strong> שם הבנק ומספרו, שם הסניף ומספרו, כתובת הסניף ומספר החשבון.</li>
+    <li><strong>החלטת בית משפט</strong> שמורה לבטל את העיקול, אם יש.</li>
+  </ul>
+  <p>מומלץ להוסיף אסמכתאות למקור הכסף, כמו אישור ביטוח לאומי או תלוש שכר, ולכתוב במדויק כמה כסף מבקשים לשחרר ולמה. לא בטוחים אילו כספים בחשבון מוגנים? <a href="/guides/ikul-heshbon/#protected-money">אילו כספים מוגנים מעיקול חשבון</a>, ומה קורה ב<a href="/guides/ikul-heshbon/#joint-account">חשבון משותף</a>. השירות ניתן ללא עלות.</p>
+
   <h2 id="documents">מה מצרפים — לפי סוג העיקול</h2>
   <div class="not-prose overflow-x-auto my-6">
     <table class="w-full text-sm border-collapse">
@@ -212,7 +227,7 @@ const relatedGuides = [
         <tr class="bg-gray-50">
           <td class="border border-gray-300 px-4 py-2 font-semibold">משכורת</td>
           <td class="border border-gray-300 px-4 py-2">מספר ההליך ופרטי המעסיק; פירוט תנועות בעו"ש מ-3 החודשים האחרונים; החלטת בית משפט אם יש. כשהטענה היא ניכוי ביתר, מומלץ לצרף גם תלושי שכר</td>
-          <td class="border border-gray-300 px-4 py-2"><a class="text-brand underline" href="https://www.gov.il/he/service/cancel_salary_foreclosure">ביטול עיקול משכורת</a></td>
+          <td class="border border-gray-300 px-4 py-2"><a class="text-brand underline" href="https://www.gov.il/he/service/cancel_salary_foreclosure">ביטול עיקול משכורת</a> · <a class="text-brand underline" href="/guides/bitul-ikul-maskoret/">המדריך שלנו</a></td>
         </tr>
         <tr class="bg-white">
           <td class="border border-gray-300 px-4 py-2 font-semibold">רכב</td>
