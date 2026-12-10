@@ -30,7 +30,7 @@ const faqSchema = {
   mainEntity: faqs.map(faq => ({ '@type': 'Question', name: faq.q, acceptedAnswer: { '@type': 'Answer', text: faq.a } })),
 };
 ---
-<BaseLayout title={title} description={description} canonicalUrl={pageUrl} schema={[pageSchema, faqSchema]}>
+<BaseLayout brandSuffix={false} title={title} description={description} canonicalUrl={pageUrl} schema={[pageSchema, faqSchema]}>
   <Header />
   <main id="main-content" class="max-w-4xl mx-auto px-4 py-10">
     <Breadcrumb items={[{ label: 'חדלות פירעון' }]} />

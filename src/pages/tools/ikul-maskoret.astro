@@ -15,7 +15,7 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: questions.map(q => ({ '@type': 'Question', name: q.question, acceptedAnswer: { '@type': 'Answer', text: q.answer } })) },
 ];
 ---
-<BaseLayout title="מחשבון עיקול משכורת — כלל 80% וסכומי הבסיס (2026)" description="הדגמה של החלק המוגן בשכר חודשי לפי סעיף 8: הנמוך בין הבסיס המשפחתי ל-80% מהשכר. כולל חריג מזונות, מקורות רשמיים ותנאי שימוש." schema={schema}>
+<BaseLayout brandSuffix={false} title="מחשבון עיקול משכורת — כלל 80% וסכומי הבסיס (2026)" description="הדגמה של החלק המוגן בשכר חודשי לפי סעיף 8: הנמוך בין הבסיס המשפחתי ל-80% מהשכר. כולל חריג מזונות, מקורות רשמיים ותנאי שימוש." schema={schema}>
   <Header />
   <main id="main-content" class="max-w-3xl mx-auto px-4 py-10 space-y-7">
     <Breadcrumb items={[{ label: 'כלים', href: '/tools/' }, { label: 'מחשבון עיקול משכורת' }]} />

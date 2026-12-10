@@ -18,6 +18,8 @@ export interface Props {
   schema?: object | object[];
   noindex?: boolean;
   noCanonical?: boolean;
+  /** false = להשאיר את ה-<title> בדיוק כפי שנקבע, בלי הוספת " | הוצאהלפועל.info " */
+  brandSuffix?: boolean;
 }
 
 const siteUrl = 'https://hotzaa-lapoal.info';
@@ -38,12 +40,13 @@ const {
   noindex = false,
   // דפים שאין להם כתובת קנונית אמיתית (למשל 404) — עדיף בלי canonical מאשר עם כתובת מומצאת
   noCanonical = false,
+  brandSuffix = true,
 } = Astro.props;
 
 // זיהוי המותג בכל צורותיו — מרווח ("הוצאה לפועל"), צמוד ("הוצאהלפועל") או ראשי-תיבות ("הוצל״פ")
 // כדי לא להוסיף סיומת מותג כפולה כשהכותרת כבר מכילה אותו
 const hasBrand = /הוצאה ?לפועל|הוצל["'״]/.test(title);
-const fullTitle = hasBrand ? title : `${title} | הוצאהלפועל.info`;
+const fullTitle = hasBrand || !brandSuffix ? title : `${title} | הוצאהלפועל.info`;
 const schemas = Array.isArray(schema) ? schema : schema ? [schema] : [];
 
 // AdSense נטען רק כשיש לפחות יחידת מודעה מוגדרת — אחרת הסקריפט מוריד ביצועים בחינם

@@ -12,6 +12,12 @@ import { getProfessionalReview, reviewSchemaFields } from '../lib/professional-r
 export interface Props {
   title: string;
   description: string;
+  /** כותרת <title>/og/twitter אם שונה מה-H1 (title). ברירת מחדל: title */
+  seoTitle?: string;
+  /** meta description/og/twitter אם שונה מהפסקת הפתיחה (description). ברירת מחדל: description */
+  seoDescription?: string;
+  /** false = בלי סיומת " | הוצאהלפועל.info " ב-<title> */
+  brandSuffix?: boolean;
   breadcrumb: { label: string; href: string }[];
   publishDate?: string;
   updateDate?: string;
@@ -52,6 +58,9 @@ const defaultActionLinks = [
 const {
   title,
   description,
+  seoTitle,
+  seoDescription,
+  brandSuffix = true,
   breadcrumb,
   publishDate,
   updateDate,
@@ -163,8 +172,9 @@ const fmtMonthYear = (d?: string) =>
 ---
 
 <BaseLayout
-  {title}
-  {description}
+  title={seoTitle ?? title}
+  description={seoDescription ?? description}
+  {brandSuffix}
   ogType="article"
   publishedTime={publishDate}
   modifiedTime={updateDate ?? publishDate}
