@@ -13,7 +13,6 @@ async function collectFiles(directory) {
     const relative = path.relative(root, absolute).replaceAll('\\', '/');
     const lower = relative.toLowerCase();
 
-    if (lower === 'functions/api/chat.js' || lower.includes('chatbot') || lower.includes('gemini')) continue;
     if (entry.isDirectory()) files.push(...await collectFiles(absolute));
     else if (textExtensions.has(path.extname(entry.name))) files.push({ absolute, relative });
   }
@@ -72,5 +71,5 @@ if (failures.length) {
   for (const failure of failures) console.error(`- ${failure}`);
   process.exitCode = 1;
 } else {
-  console.log(`בדיקת בטיחות התוכן עברה (${documents.size} קבצים, ללא קובצי צ׳אטבוט/Gemini).`);
+  console.log(`בדיקת בטיחות התוכן עברה (${documents.size} קבצים).`);
 }
