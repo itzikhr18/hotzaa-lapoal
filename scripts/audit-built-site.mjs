@@ -12,7 +12,6 @@ const meta = (html, key) => [...html.matchAll(/<meta\b[^>]*>/gi)].map(m=>m[0]).f
 async function collect(dir) {
  for (const entry of await readdir(dir, {withFileTypes:true})) {
   const file = path.join(dir,entry.name), relative=path.relative(root,file).replaceAll('\\','/');
-  if (/chatbot|gemini/i.test(relative)) continue;
   if(entry.isDirectory()) await collect(file);
   else if(entry.name.endsWith('.html')) {
    const url=relative==='index.html'?'/':relative.endsWith('/index.html')?'/'+relative.slice(0,-10):'/'+relative;
@@ -71,6 +70,6 @@ if(!robots.includes('Sitemap: '+origin+'/sitemap-index.xml'))failures.push({url:
 for(const url of ['/','/partners/','/partners/demo/'])if(!pages.has(url))failures.push({url,message:'Required page missing'});
 if(pages.get('/partners/')?.noindex)failures.push({url:'/partners/',message:'Partners is noindex'});
 if(!pages.get('/partners/demo/')?.noindex)failures.push({url:'/partners/demo/',message:'Demo is indexable'});
-const result={scope:'Built HTML only; excludes chatbot/Gemini; not a legal certification, live crawl, rich-result certification or field-performance score',checkedPages:pages.size,sitemapUrls:locations.length,failures,warnings};
+const result={scope:'Built HTML only; not a legal certification, live crawl, rich-result certification or field-performance score',checkedPages:pages.size,sitemapUrls:locations.length,failures,warnings};
 console.log(JSON.stringify(result,null,2));
 if(failures.length)process.exitCode=1;
