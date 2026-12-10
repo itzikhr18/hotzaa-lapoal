@@ -8,6 +8,7 @@ import AdUnit from '../components/AdUnit.astro';
 import KitOffer from '../components/KitOffer.astro';
 import { allGuides } from '../data/guides';
 import { getProfessionalReview, reviewSchemaFields } from '../lib/professional-review.mjs';
+import { buildToc } from '../lib/toc.mjs';
 
 export interface Props {
   title: string;
@@ -169,6 +170,11 @@ const fmtDate = (d?: string) =>
   d ? new Date(d).toLocaleDateString('he-IL', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
 const fmtMonthYear = (d?: string) =>
   d ? new Date(d).toLocaleDateString('he-IL', { month: 'long', year: 'numeric' }) : '';
+
+// Build the table of contents at build time from the article content, so
+// <nav id="toc"> is in the HTML from the start instead of being revealed by
+// JavaScript after load (which caused a layout shift).
+const { html: contentHtml, items: tocItems } = buildToc(await Astro.slots.render('default'));
 ---
 
 <BaseLayout
@@ -256,16 +262,22 @@ const fmtMonthYear = (d?: string) =>
           </div>
         </header>
 
-        <!-- Table of Contents (auto-populated by client JS) -->
-        <nav id="toc" class="not-prose bg-brand-pale border border-brand-light rounded-xl p-5 mb-8 hidden" aria-label="תוכן עניינים">
-          <p class="font-bold text-brand-dark text-sm mb-3">תוכן עניינים</p>
-          <ol id="toc-list" class="space-y-1.5 text-sm list-decimal list-inside text-gray-700"></ol>
-        </nav>
+        <!-- Table of Contents (built at build time from the article's h2 headings) -->
+        {tocItems.length > 0 && (
+          <nav id="toc" class="not-prose bg-brand-pale border border-brand-light rounded-xl p-5 mb-8" aria-label="תוכן עניינים">
+            <p class="font-bold text-brand-dark text-sm mb-3">תוכן עניינים</p>
+            <ol id="toc-list" class="space-y-1.5 text-sm list-decimal list-inside text-gray-700">
+              {tocItems.map(item => (
+                <li><a href={`#${item.id}`} class="hover:text-brand-dark transition-colors">{item.text}</a></li>
+              ))}
+            </ol>
+          </nav>
+        )}
 
         <!-- מודעה (בתוך המאמר) -->
         <AdUnit slot="inArticle" layout="in-article" />
 
-        <slot />
+        <Fragment set:html={contentHtml} />
 
         {showKitOffer && <KitOffer />}
 
@@ -402,27 +414,4 @@ const fmtMonthYear = (d?: string) =>
     backTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   </script>
 
-  <script>
-    const article = document.querySelector('article');
-    const toc = document.getElementById('toc');
-    const tocList = document.getElementById('toc-list');
-    if (article && toc && tocList) {
-      // skip headings inside UI blocks (.not-prose) — only real content sections
-      const headings = Array.from(article.querySelectorAll('h2')).filter(h => !h.closest('.not-prose'));
-      if (headings.length >= 3) {
-        headings.forEach((h, i) => {
-          const id = h.id || `section-${i + 1}`;
-          h.id = id;
-          const li = document.createElement('li');
-          const a = document.createElement('a');
-          a.href = `#${id}`;
-          a.textContent = h.textContent;
-          a.className = 'hover:text-brand-dark transition-colors';
-          li.appendChild(a);
-          tocList.appendChild(li);
-        });
-        toc.classList.remove('hidden');
-      }
-    }
-  </script>
 </BaseLayout>
