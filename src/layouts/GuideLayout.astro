@@ -22,6 +22,8 @@ export interface Props {
   breadcrumb: { label: string; href: string }[];
   publishDate?: string;
   updateDate?: string;
+  /** Date the guide's claims were last checked against its own (non-default) sources list. Never derived from updateDate; shown only when set and the guide has its own sources. */
+  sourcesCheckedDate?: string;
   schema?: object | object[];
   readTime?: string;
   relatedGuides?: { title: string; href: string }[];
@@ -65,6 +67,7 @@ const {
   breadcrumb,
   publishDate,
   updateDate,
+  sourcesCheckedDate,
   schema,
   readTime = '5 דקות',
   relatedGuides = defaultRelatedGuides,
@@ -166,6 +169,7 @@ const schemas = schema
   ? [articleSchema, ...(Array.isArray(schema) ? schema : [schema]), breadcrumbSchema]
   : [articleSchema, breadcrumbSchema];
 
+const showSourcesChecked = !usesGeneralSources && !!sourcesCheckedDate && !Number.isNaN(Date.parse(sourcesCheckedDate));
 const fmtDate = (d?: string) =>
   d ? new Date(d).toLocaleDateString('he-IL', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
 const fmtMonthYear = (d?: string) =>
@@ -222,6 +226,12 @@ const { html: contentHtml, items: tocItems } = buildToc(await Astro.slots.render
             <span aria-hidden="true">·</span>
             <span>זמן קריאה: {readTime}</span>
           </p>
+          {showSourcesChecked && (
+            <p class="mt-1 text-xs text-gray-600">
+              נבדק מול המקורות הרשמיים: <time datetime={sourcesCheckedDate}>{fmtDate(sourcesCheckedDate)}</time>
+              <span class="text-gray-500"> · <a href="/editorial-policy/" class="underline hover:text-brand-dark">איך בודקים</a></span>
+            </p>
+          )}
 
           {review ? (
             <div class="mt-3 grid gap-1 rounded-xl border border-blue-200 bg-blue-50 p-3 text-sm text-gray-700">
@@ -243,7 +253,7 @@ const { html: contentHtml, items: tocItems } = buildToc(await Astro.slots.render
             </div>
           ) : (
             <p class="mt-1 text-xs text-gray-500">
-              מידע כללי, נערך מול מקורות רשמיים — <a href="/about/#editorial-policy" class="underline hover:text-brand-dark">איך אנחנו בודקים את התוכן</a>
+              מידע כללי, נערך מול מקורות רשמיים — <a href="/editorial-policy/" class="underline hover:text-brand-dark">איך אנחנו בודקים את התוכן</a>
             </p>
           )}
 
@@ -318,7 +328,7 @@ const { html: contentHtml, items: tocItems } = buildToc(await Astro.slots.render
             {updateDate ? <>המדריך נערך ב{fmtMonthYear(updateDate)} </> : <>המדריך נערך </>}
             על ידי מערכת האתר מול המקורות שלמעלה. זה מידע כללי ולא ייעוץ משפטי, והוא לא עבר בדיקה של עורך דין חיצוני
             אלא אם צוין אחרת בראש העמוד. ההחלטות בתיק שלכם והוראות הדין גוברות.
-            <a href="/about/#editorial-policy" class="underline hover:text-brand-dark">מדיניות העריכה</a>.
+            <a href="/editorial-policy/" class="underline hover:text-brand-dark">מדיניות העריכה</a>.
           </p>
         </aside>
       </article>

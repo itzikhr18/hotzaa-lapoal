@@ -44,6 +44,8 @@
 - [שאלון הכוונה](https://hotzaa-lapoal.info/tools/eligibility/): מידע כללי, לא החלטת זכאות.
 - [נתוני הוצאה לפועל 2025](https://hotzaa-lapoal.info/nitunim/): ריכוז נתונים מדוח רשות האכיפה והגבייה לשנת 2025 (נכון לסוף 2025): 560,894 חייבים, 1,945,329 תיקים פתוחים, 73.8% מהחייבים הפרטיים ללא עורך דין, הגבלות, מזונות, חדלות פירעון והמרכז לגביית קנסות; אין להסיק מהם תוצאה בתיק אישי.
 - [אודות ומדיניות עריכה](https://hotzaa-lapoal.info/about/#editorial-policy)
+- [מדיניות עריכה מלאה](https://hotzaa-lapoal.info/editorial-policy/)
+- [מדיניות תיקונים ודיווח על טעויות](https://hotzaa-lapoal.info/corrections/)
 - [דיווח על טעות](https://hotzaa-lapoal.info/contact/)
 - [מדיניות פרטיות](https://hotzaa-lapoal.info/legal/privacy/)
 
