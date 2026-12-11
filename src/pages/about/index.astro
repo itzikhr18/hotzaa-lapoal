@@ -15,7 +15,7 @@ const schema = {
     name: 'הוצאהלפועל.info', url: 'https://hotzaa-lapoal.info/',
     description: 'אתר מידע עצמאי בעברית על הוצאה לפועל וחדלות פירעון',
     areaServed: 'IL',
-    contactPoint: { '@type': 'ContactPoint', contactType: 'editorial corrections', email: 'legal@hotzaa-lapoal.info', availableLanguage: 'Hebrew', url: 'https://hotzaa-lapoal.info/contact/' },
+    contactPoint: { '@type': 'ContactPoint', contactType: 'editorial corrections', email: 'editor@hotzaa-lapoal.info', availableLanguage: 'Hebrew', url: 'https://hotzaa-lapoal.info/contact/' },
   },
 };
 ---
@@ -33,7 +33,8 @@ const schema = {
       <section>
         <h2>מטרת האתר ומי עורך אותו</h2>
         <p>הוצאהלפועל.info הוא אתר מידע עצמאי וחינמי בעברית. מטרתו לעזור להבין מושגים, לזהות נושאים לבירור ולמצוא טפסים ושירותים רשמיים. האתר אינו חלק מרשות האכיפה והגבייה, אינו משרד עורכי דין ואינו מגיש בקשות בשם המשתמשים.</p>
-        <p>התוכן מתפרסם בשם <strong>מערכת הוצאהלפועל.info</strong>. זהו שם מערכתי, לא שם של עורך דין או אישור למומחיות משפטית. בעריכה ובבדיקות נעשה גם שימוש בכלי בינה מלאכותית. כלים אלה עשויים לטעות; עצם השימוש בהם או הוספת מקור אינם תחליף לביקורת משפטית מקצועית.</p>
+        <p>התוכן מתפרסם בשם <strong>מערכת הוצאהלפועל.info</strong>. זהו שם מערכתי, לא שם של עורך דין או אישור למומחיות משפטית.</p>
+        <p>הפירוט המלא על מקורות, בדיקות ושימוש בבינה מלאכותית נמצא ב<a href="/editorial-policy/">עמוד מדיניות העריכה</a>, ואיך מדווחים על טעות ב<a href="/corrections/">עמוד התיקונים</a>.</p>
       </section>
       <section id="editorial-policy" class="scroll-mt-24">
         <h2>מדיניות עריכה ומקורות</h2>
@@ -44,6 +45,7 @@ const schema = {
           <li><strong>אי־ודאות גלויה:</strong> כשאין ביסוס מספק, מסירים מספר או הבטחה ומפנים לבירור רשמי. אין להסתמך על תקציר בלי לקרוא את התנאים במקור.</li>
           <li><strong>תאריך עריכה אינו תאריך בדיקה מקצועית:</strong> תאריך משתנה כאשר תוכן העמוד נערך. הוא אינו מבטיח שכל הדין עדכני לאותו יום או שעורך דין בדק את העמוד.</li>
         </ol>
+        <p>המדיניות המלאה: <a href="/editorial-policy/">מדיניות עריכה</a> · <a href="/corrections/">מדיניות תיקונים ודיווח על טעויות</a>.</p>
         <p>כל־זכות ומאגרים מסחריים כגון נבו הם מקורות עזר משניים, לא אתרי ממשלה. כאשר משתמשים בהם, יש להבחין בינם לבין חקיקה ופרסומים רשמיים.</p>
         <ul>
           {[officialSources.execution, officialSources.wage, officialSources.benefits, officialSources.insolvency, officialSources.credit].map(source => <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a></li>)}
@@ -58,7 +60,7 @@ const schema = {
       <section>
         <h2>עדכונים ותיקון טעויות</h2>
         <p>מקורות רשמיים עשויים להשתנות, והאתר אינו מתחייב לעדכון אוטומטי או מיידי אחרי כל שינוי. לפני הגשת בקשה, תשלום או פעולה שיש לה מועד, בדקו את המקור הרשמי ואת ההחלטות בתיק.</p>
-        <p>מצאתם טעות? שלחו את כתובת העמוד, המשפט הבעייתי וקישור למקור הרשמי אל <a href="mailto:legal@hotzaa-lapoal.info">legal@hotzaa-lapoal.info</a>. אין לשלוח תעודת זהות, מספר תיק, מסמכים אישיים או מידע כספי. אפשר להתחיל גם ב<a href="/contact/">דף יצירת הקשר</a>.</p>
+        <p>מצאתם טעות? שלחו את כתובת העמוד, המשפט הבעייתי וקישור למקור הרשמי אל <a href="mailto:editor@hotzaa-lapoal.info">editor@hotzaa-lapoal.info</a>. אין לשלוח תעודת זהות, מספר תיק, מסמכים אישיים או מידע כספי. פרטים על אופן הטיפול בדיווח: <a href="/corrections/">מדיניות התיקונים</a>. אפשר להתחיל גם ב<a href="/contact/">דף יצירת הקשר</a>.</p>
       </section>
       <section id="reviewer">
         <h2>מחפשים עורך או עורכת דין לבדיקה מקצועית</h2>
@@ -84,9 +86,13 @@ const schema = {
             <li><strong>אתיקה:</strong> כדאי לוודא שהקרדיט מתאים לכללי לשכת עורכי הדין בנושא פרסומת. נתאים את הנוסח לפי הצורך.</li>
           </ul>
           <p class="text-sm text-gray-800 mt-4">
-            מעוניינים? כתבו ל־<a href="mailto:legal@hotzaa-lapoal.info?subject=%D7%91%D7%93%D7%99%D7%A7%D7%94%20%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%99%D7%AA" class="text-brand-dark font-semibold underline">legal@hotzaa-lapoal.info</a> עם תחום העיסוק והאזור שלכם, ונחזור אליכם.
+            מעוניינים? כתבו ל־<a href="mailto:editor@hotzaa-lapoal.info?subject=%D7%91%D7%93%D7%99%D7%A7%D7%94%20%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%99%D7%AA" class="text-brand-dark font-semibold underline">editor@hotzaa-lapoal.info</a> עם תחום העיסוק והאזור שלכם, ונחזור אליכם.
           </p>
         </div>
+      </section>
+      <section id="ai-use">
+        <h2>שימוש בבינה מלאכותית</h2>
+        <p>בכתיבה ובעריכה של התוכן נעזרים גם בכלי בינה מלאכותית, בעיקר לניסוח ולסידור. כלים אלה עלולים לטעות, ולכן הם אינם מקור מידע: טענות עובדתיות נבדקות מול מקורות רשמיים לפני פרסום. עם זאת, שימוש בכלים כאלה או הוספת מקור אינם תחליף לבדיקה משפטית מקצועית. ראו גם את <a href="/editorial-policy/">מדיניות העריכה</a>.</p>
       </section>
       <section>
         <h2>פרטיות, חינם ונגישות</h2>

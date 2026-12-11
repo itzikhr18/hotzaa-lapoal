@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { officialSources } from '../../data/reference-content.mjs';
+
+const PAGE_DATE = '2026-12-11';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'מדיניות עריכה — הוצאהלפועל.info',
+  url: 'https://hotzaa-lapoal.info/editorial-policy/',
+  inLanguage: 'he',
+  dateModified: PAGE_DATE,
+  isPartOf: { '@type': 'WebSite', name: 'הוצאהלפועל.info', url: 'https://hotzaa-lapoal.info/' },
+  about: { '@type': 'Thing', name: 'מדיניות עריכה, מקורות ושימוש בבינה מלאכותית' },
+  publisher: {
+    '@type': 'Organization', '@id': 'https://hotzaa-lapoal.info/#organization',
+    name: 'הוצאהלפועל.info', url: 'https://hotzaa-lapoal.info/',
+    contactPoint: { '@type': 'ContactPoint', contactType: 'editorial corrections', email: 'editor@hotzaa-lapoal.info', availableLanguage: 'Hebrew', url: 'https://hotzaa-lapoal.info/corrections/' },
+  },
+};
+---
+<BaseLayout
+  title="מדיניות עריכה: מקורות רשמיים ושימוש בבינה מלאכותית"
+  description="איך נכתבים המדריכים באתר: מקורות רשמיים, בדיקה מול המקור, שימוש בבינה מלאכותית ולמה האתר אינו ייעוץ משפטי ואינו משרד עורכי דין."
+  schema={schema}
+>
+  <Header />
+  <main id="main-content" class="max-w-3xl mx-auto px-4 py-12">
+    <Breadcrumb items={[{ label: 'אודות', href: '/about/' }, { label: 'מדיניות עריכה' }]} />
+    <h1 class="text-3xl font-bold text-brand-dark mb-4">מדיניות עריכה</h1>
+    <p class="text-sm text-neutral-muted mb-8">עודכן לאחרונה: <time datetime={PAGE_DATE}>11 בדצמבר 2026</time></p>
+
+    <div class="bg-blue-50 border border-blue-200 rounded-xl p-5 mb-10">
+      <p class="font-bold text-blue-800 mb-1">בקצרה</p>
+      <p class="text-gray-700 text-sm">הוצאהלפועל.info הוא אתר מידע חינמי. התוכן מסביר הליכים וזכויות לפי מקורות רשמיים, ואינו ייעוץ משפטי. האתר אינו משרד עורכי דין, ואף עורך דין לא חתום על התוכן. אם קרה לכם משהו בתיק, כדאי לבדוק במקור הרשמי ולהתייעץ עם עורך דין או עם הסיוע המשפטי.</p>
+    </div>
+
+    <div class="rtl-prose space-y-8">
+      <section>
+        <h2>מה האתר הוא ומה הוא לא</h2>
+        <p>האתר נועד להנגיש לציבור מידע עובדתי על הוצאה לפועל וחדלות פירעון בשפה פשוטה: מה קורה בכל שלב, אילו טפסים ושירותים רשמיים קיימים, ומה כדאי לברר לפני שפועלים.</p>
+        <p>האתר <strong>אינו משרד עורכי דין</strong>, אינו מייצג אף אחד, אינו מגיש בקשות בשם משתמשים ואינו חלק מרשות האכיפה והגבייה. שום עמוד אינו ייעוץ משפטי ואינו יוצר יחסי עורך דין־לקוח. מידע כללי לא מחליף בדיקה של התיק האישי שלכם.</p>
+      </section>
+
+      <section>
+        <h2>על אילו מקורות אנחנו נשענים</h2>
+        <p>מקור רשמי קודם לכל מקור אחר. המקורות העיקריים הם:</p>
+        <ul>
+          <li>חוק ההוצאה לפועל, חוק חדלות פירעון ושיקום כלכלי ותקנות מכוחם, כפי שהם מפורסמים בספר החוקים ובאתר הכנסת.</li>
+          <li>רשות האכיפה והגבייה ושירותי gov.il: טפסים, הסברים ונהלים רשמיים.</li>
+          <li>פסיקה, החלטות ונהלים רשמיים, כאשר הם מצוטטים במפורש בעמוד.</li>
+          <li>פרסומים של הביטוח הלאומי, בנק ישראל והממונה על הליכי חדלות פירעון, בנושאים שבאחריותם.</li>
+        </ul>
+        <ul>
+          {[officialSources.execution, officialSources.wage, officialSources.benefits, officialSources.insolvency, officialSources.credit].map(source => <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a></li>)}
+        </ul>
+        <p>אתרי עזר כמו כל־זכות ומאגרים מסחריים מסומנים כמקורות משניים, ואינם מחליפים את הנוסח הרשמי. הפניות למקורות מופיעות בתוך העמוד או ברשימת המקורות בסופו.</p>
+      </section>
+
+      <section>
+        <h2>איך בודקים ומעדכנים</h2>
+        <ol>
+          <li><strong>כל טענה עובדתית נבדקת מול מקור רשמי.</strong> מספרים, מועדים וסכומים נלקחים מהמקור. כשאין לנו מקור מספק, מסירים את המספר ומפנים לבירור רשמי.</li>
+          <li><strong>מציינים תנאים וחריגים.</strong> לא מסיקים זכאות או תוצאה מנתון בודד.</li>
+          <li><strong>תאריכים.</strong> &quot;עודכן&quot; הוא תאריך העריכה האחרונה של העמוד. התווית &quot;נבדק מול המקורות הרשמיים&quot; מופיעה רק במדריכים שיש להם רשימת מקורות ייעודית ותאריך בדיקה שתועד בפועל. אנחנו לא מוסיפים תאריך בדיקה לעמוד שלא נבדק.</li>
+          <li><strong>שינויים בדין.</strong> הדין והנהלים משתנים. האתר אינו מתחייב לעדכון מיידי אחרי כל שינוי, ולכן לפני פעולה עם מועד כדאי לבדוק במקור הרשמי.</li>
+          <li><strong>תיקונים.</strong> טעויות שמדווחות או שמתגלות מתוקנות לפי <a href="/corrections/">מדיניות התיקונים</a>.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>למה אין עורך דין שחתום על התוכן</h2>
+        <p>המטרה של האתר היא מידע ציבורי נגיש שאפשר לבדוק מול המקורות, ולא ייצוג משפטי. לכן התוכן מתפרסם בשם המערכת, ולא בשם עורך דין, ואין באתר חתימה או אישור מקצועי של עורך דין.</p>
+        <p>העובדה שהמידע מבוסס על מקורות רשמיים לא הופכת אותו לייעוץ משפטי. בדיקה משפטית חיצונית של כל האתר לא הושלמה. אם עורך או עורכת דין יבדקו מדריך מסוים בפועל, שמם ותאריך הבדיקה יופיעו רק באותו מדריך ובאישורם. עד אז אנחנו לא מציגים בדיקה כזאת. ראו גם את <a href="/about/#reviewer">הפנייה לעורכי דין שמעוניינים לבדוק מדריכים</a>.</p>
+      </section>
+
+      <section>
+        <h2>שימוש בבינה מלאכותית</h2>
+        <p>בכתיבה ובעריכה של התוכן נעשה שימוש בכלי בינה מלאכותית, כעזר לניסוח, לסידור ולעריכה. כלים אלה עלולים לטעות, ולכן הם לא מקור מידע: כל טענה עובדתית נבדקת מול המקור הרשמי על ידי אדם לפני הפרסום או העדכון.</p>
+        <p>האתר לא מפרסם תשובות שנוצרו אוטומטית למשתמשים על המקרה האישי שלהם. הכלים והשאלונים באתר הם כלי הכוונה כלליים ואינם קובעים זכאות.</p>
+      </section>
+
+      <section>
+        <h2>חינמי ופרטיות</h2>
+        <p>המידע במדריכים ניתן בחינם. פרסום או הצעה אופציונלית, אם מופיעים באתר, אינם חלק מהמדריך ואינם מחליפים את המקורות הרשמיים. מידע על מדידה והסכמה מופיע ב<a href="/legal/privacy/">מדיניות הפרטיות</a>.</p>
+      </section>
+
+      <section>
+        <h2>טעות? עדכון?</h2>
+        <p>אפשר לדווח על טעות, נתון שהשתנה או קישור רשמי שנשבר ב<a href="/corrections/">עמוד התיקונים</a> או בכתובת <a href="mailto:editor@hotzaa-lapoal.info">editor@hotzaa-lapoal.info</a>. אין לשלוח מספר תיק, תעודת זהות או מסמכים אישיים.</p>
+        <p>מידע כללי אינו ייעוץ משפטי. כשיש מועד קרוב או מחלוקת, כדאי לפנות לעורך דין או לבדוק <a href={officialSources.aid.url} target="_blank" rel="noopener noreferrer">בקשה לסיוע משפטי במשרד המשפטים</a>.</p>
+      </section>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

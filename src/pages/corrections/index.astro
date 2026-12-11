@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+
+const PAGE_DATE = '2026-12-11';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'מדיניות תיקונים ודיווח על טעויות — הוצאהלפועל.info',
+  url: 'https://hotzaa-lapoal.info/corrections/',
+  inLanguage: 'he',
+  dateModified: PAGE_DATE,
+  isPartOf: { '@type': 'WebSite', name: 'הוצאהלפועל.info', url: 'https://hotzaa-lapoal.info/' },
+  publisher: {
+    '@type': 'Organization', '@id': 'https://hotzaa-lapoal.info/#organization',
+    name: 'הוצאהלפועל.info', url: 'https://hotzaa-lapoal.info/',
+    contactPoint: { '@type': 'ContactPoint', contactType: 'editorial corrections', email: 'editor@hotzaa-lapoal.info', availableLanguage: 'Hebrew', url: 'https://hotzaa-lapoal.info/corrections/' },
+  },
+};
+
+const subject = encodeURIComponent('דיווח על טעות באתר');
+---
+<BaseLayout
+  title="דיווח על טעות ומדיניות תיקונים"
+  description="מצאתם טעות, נתון לא עדכני או קישור רשמי שנשבר? איך מדווחים, מה לצרף, ואיך אנחנו בודקים ומתקנים מול המקור הרשמי."
+  schema={schema}
+>
+  <Header />
+  <main id="main-content" class="max-w-3xl mx-auto px-4 py-12">
+    <Breadcrumb items={[{ label: 'אודות', href: '/about/' }, { label: 'מדיניות תיקונים' }]} />
+    <h1 class="text-3xl font-bold text-brand-dark mb-4">מדיניות תיקונים ודיווח על טעויות</h1>
+    <p class="text-sm text-neutral-muted mb-8">עודכן לאחרונה: <time datetime={PAGE_DATE}>11 בדצמבר 2026</time></p>
+
+    <div class="bg-blue-50 border border-blue-200 rounded-xl p-5 mb-10">
+      <p class="font-bold text-blue-800 mb-1">איך מדווחים</p>
+      <p class="text-gray-700 text-sm">כתבו אל <a href={`mailto:editor@hotzaa-lapoal.info?subject=${subject}`} class="underline font-semibold">editor@hotzaa-lapoal.info</a> עם כתובת העמוד, מה לדעתכם שגוי, וקישור למקור רשמי. אין לשלוח מספר תיק, תעודת זהות, מסמכים אישיים או מידע כספי.</p>
+    </div>
+
+    <div class="rtl-prose space-y-8">
+      <section>
+        <h2>על מה אפשר לדווח</h2>
+        <ul>
+          <li>טעות עובדתית בהסבר, למשל מועד, סכום, שם של טופס או שלב בהליך.</li>
+          <li>נתון או סכום שהשתנה ולא עודכן.</li>
+          <li>קישור רשמי שאינו עובד או שמוביל לעמוד אחר.</li>
+          <li>ניסוח שעלול להטעות, גם אם אין בו טעות עובדתית.</li>
+        </ul>
+        <p>אין באתר מענה לשאלות על תיק אישי ואין ייעוץ משפטי. שאלות כאלה כדאי להפנות לעורך דין, ללשכה לסיוע משפטי או לרשות האכיפה והגבייה.</p>
+      </section>
+
+      <section>
+        <h2>מה כדאי לכלול בדיווח</h2>
+        <ol>
+          <li>כתובת העמוד (הקישור המלא).</li>
+          <li>המשפט או הקטע שנראה לכם שגוי, בציטוט.</li>
+          <li>מה לדעתכם הנכון, ומאיפה זה נובע.</li>
+          <li>קישור למקור רשמי, כמו gov.il, ספר החוקים או החלטה. בלי מקור רשמי קשה לנו לאמת, אבל גם דיווח בלי מקור יבדק.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>איך אנחנו מטפלים בדיווח</h2>
+        <ol>
+          <li><strong>בדיקה מול המקור.</strong> כל דיווח נבדק מול המקור הרשמי, ולא רק מול מה שנכתב בדיווח.</li>
+          <li><strong>תיקון.</strong> אם הדיווח מוצדק, העמוד מתוקן ותאריך העדכון בו משתנה. אם הטעות מהותית, אנחנו מציינים בעמוד שבוצע תיקון.</li>
+          <li><strong>דיווח שלא התקבל.</strong> אם לא מצאנו טעות, או שהמקורות סותרים זה את זה, נשאיר את הנוסח ונוסיף הסתייגות או הפניה לבירור רשמי, כשזה רלוונטי.</li>
+          <li><strong>קישור שנשבר.</strong> מחליפים אותו בקישור הרשמי העדכני. אם אין כזה, מסירים את ההפניה ולא משאירים קישור מת.</li>
+        </ol>
+        <p>אין לנו התחייבות לזמן תגובה קבוע, אבל תיקון של טעות שמשפיעה על פעולה עם מועד נעשה בעדיפות.</p>
+      </section>
+
+      <section>
+        <h2>פרטיות</h2>
+        <p>נשתמש בפרטי הפנייה רק כדי לטפל בדיווח ולחזור אליכם. מידע נוסף ב<a href="/legal/privacy/">מדיניות הפרטיות</a>.</p>
+      </section>
+
+      <section>
+        <h2>קישורים קשורים</h2>
+        <ul>
+          <li><a href="/editorial-policy/">מדיניות עריכה</a> — מקורות, בדיקות ושימוש בבינה מלאכותית</li>
+          <li><a href="/about/">אודות האתר</a></li>
+          <li><a href="/contact/">יצירת קשר</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
